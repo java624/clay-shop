@@ -61,8 +61,8 @@ const ReshapingSoul = () => {
       <GrainOverlay />
 
 
-      <div className="w-full absolute top-0 left-0 z-30 transform -translate-y-[99%] pointer-events-none">
-        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" className="w-full block" style={{ height: '170px' }}>
+      <div aria-hidden="true" className="w-full absolute top-0 left-0 z-30 transform -translate-y-[99%] pointer-events-none">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" className="w-full block h-[100px] sm:h-[140px] md:h-[170px]">
           <defs>
             <linearGradient id="waveTopBack" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#96795a" />
@@ -91,12 +91,12 @@ const ReshapingSoul = () => {
   
       <div className="max-w-[1400px] mx-auto w-full px-6 md:px-16 pt-24 md:pt-36 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center flex-grow relative z-20">
         <div className="md:col-span-5 flex flex-col space-y-6 md:pr-4 relative z-10">
-          <h2 className={`${HEADING_FONT} font-semibold text-[42px] md:text-[56px] tracking-tight leading-[1.05] text-white`}>
+          <h2 className={`${HEADING_FONT} font-semibold text-[34px] sm:text-[42px] md:text-[56px] tracking-tight leading-[1.05] text-white`}>
             Reshaping the <br />
             soul of the Earth.
           </h2>
 
-          <div className="space-y-4 font-sans text-xs md:text-sm text-white/80 font-light leading-relaxed max-w-sm tracking-wide">
+          <div className="space-y-4 font-sans text-sm text-white/90 font-light leading-relaxed max-w-sm tracking-wide">
             <p>
               Our passion for clay work transcends the mere act of production, embodying an artistic and philosophical
               approach to craftsmanship. Each clay product is meticulously fashioned as an intimate dialogue
@@ -127,8 +127,8 @@ const ReshapingSoul = () => {
       </div>
 
     
-      <div className="w-full absolute bottom-0 left-0 z-30 transform translate-y-[99%] pointer-events-none">
-        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" className="w-full block rotate-180" style={{ height: '170px' }}>
+      <div aria-hidden="true" className="w-full absolute bottom-0 left-0 z-30 transform translate-y-[99%] pointer-events-none">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" className="w-full block rotate-180 h-[100px] sm:h-[140px] md:h-[170px]">
           <defs>
             <linearGradient id="waveBottomBack" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#ece9e3" />

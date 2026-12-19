@@ -8,12 +8,11 @@ const MouldedByNature = () => {
       className="relative z-20 w-full bg-[#c5c6c0] text-stone-900 min-h-screen flex flex-col pb-24 overflow-visible"
     >
   
-      <div className="w-full absolute top-0 left-0 z-30 transform -translate-y-[99%] pointer-events-none">
+      <div aria-hidden="true" className="w-full absolute top-0 left-0 z-30 transform -translate-y-[99%] pointer-events-none">
         <svg
           viewBox="0 0 1440 160"
           preserveAspectRatio="none"
-          className="w-full block text-[#c5c6c0]"
-          style={{ height: '140px' }}
+          className="w-full block text-[#c5c6c0] h-[80px] sm:h-[110px] md:h-[140px]"
         >
           <path
             d="M0,135 C400,155 900,170 1440,45 L1440,160 L0,160 Z"
@@ -34,7 +33,7 @@ const MouldedByNature = () => {
         </div>
 
         <div className="md:col-span-5 flex flex-col space-y-5 md:pl-4">
-          <h2 className="font-sans font-medium text-[42px] md:text-[56px] tracking-tight leading-[1.05] text-stone-900">
+          <h2 className="font-sans font-medium text-[34px] sm:text-[42px] md:text-[56px] tracking-tight leading-[1.05] text-stone-900">
             Moulded <br /> 
             by nature.
           </h2>
@@ -46,12 +45,11 @@ const MouldedByNature = () => {
       </div>
 
 
-      <div className="w-full absolute bottom-0 left-0 z-30 transform translate-y-[99%] pointer-events-none">
+      <div aria-hidden="true" className="w-full absolute bottom-0 left-0 z-30 transform translate-y-[99%] pointer-events-none">
         <svg
           viewBox="0 0 1440 160"
           preserveAspectRatio="none"
-          className="w-full block text-[#c5c6c0] rotate-180"
-          style={{ height: '140px' }}
+          className="w-full block text-[#c5c6c0] rotate-180 h-[80px] sm:h-[110px] md:h-[140px]"
         >
           <path
             d="M0,135 C400,155 900,170 1440,45 L1440,160 L0,160 Z"

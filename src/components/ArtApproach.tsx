@@ -144,7 +144,7 @@ const SingleApproach = () => {
 
         {/* ПРАВА ЧАСТИНА: Текст + Печатка з LogoMark */}
         <div className="md:col-span-6 flex flex-col space-y-8 relative z-10">
-          <h2 className={`${HEADING_FONT} font-normal text-[42px] md:text-[56px] tracking-tight leading-[1.1] text-stone-900`}>
+          <h2 className={`${HEADING_FONT} font-normal text-[34px] sm:text-[42px] md:text-[56px] tracking-tight leading-[1.1] text-stone-900`}>
             There can be no <br />
             single approach <br />
             to art or beauty.
@@ -161,8 +161,8 @@ const SingleApproach = () => {
       </div>
 
       {/* Хвиля переходу */}
-      <div className="w-full absolute bottom-0 left-0 z-0 pointer-events-none">
-        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" className="w-full block" style={{ height: '180px' }}>
+      <div aria-hidden="true" className="w-full absolute bottom-0 left-0 z-0 pointer-events-none">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" className="w-full block h-[100px] sm:h-[140px] md:h-[180px]">
           <defs>
             <linearGradient id="approachWave" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#8a6f52" />

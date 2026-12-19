@@ -1,20 +1,8 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
-import { LogoMark } from '../components/Logo';
-
-const products = [
-  { id: 1, name: 'Ember Bowl',    category: 'bowls',  price: '€ 68',  tag: 'Bestseller', img: 'https://images.pexels.com/photos/17888788/pexels-photo-17888788.jpeg', material: 'Stoneware clay' },
-  { id: 2, name: 'Dusk Plate',   category: 'plates', price: '€ 54',  tag: 'New',        img: 'https://images.pexels.com/photos/13745063/pexels-photo-13745063.jpeg', material: 'Terracotta' },
-  { id: 3, name: 'Mist Vase',    category: 'vases',  price: '€ 112', tag: '',           img: 'https://images.pexels.com/photos/8063809/pexels-photo-8063809.jpeg',   material: 'Porcelain clay' },
-  { id: 4, name: 'River Cup',    category: 'cups',   price: '€ 38',  tag: 'Handmade',   img: 'https://images.pexels.com/photos/34103366/pexels-photo-34103366.jpeg', material: 'Earthenware' },
-  { id: 5, name: 'Stone Platter',category: 'plates', price: '€ 89',  tag: '',           img: 'https://images.pexels.com/photos/29665163/pexels-photo-29665163.jpeg', material: 'Stoneware clay' },
-  { id: 6, name: 'Earth Vessel', category: 'vases',  price: '€ 145', tag: 'Limited',    img: 'https://images.pexels.com/photos/37483664/pexels-photo-37483664.jpeg', material: 'Raw clay' },
-  { id: 7, name: 'Ash Bowl',     category: 'bowls',  price: '€ 72',  tag: '',           img: 'https://images.pexels.com/photos/14443652/pexels-photo-14443652.jpeg', material: 'Raku clay' },
-  { id: 8, name: 'Terra Cup',    category: 'cups',   price: '€ 42',  tag: 'New',        img: 'https://images.pexels.com/photos/4830750/pexels-photo-4830750.jpeg',   material: 'Terracotta' },
-];
-
-const filters = ['all', 'bowls', 'plates', 'vases', 'cups'];
+import Layout from '../components/Layout';
+import { PRODUCT_CATEGORIES, products, type ProductCategory } from '../data/products';
 
 const headerVariants: Variants = {
   hidden: { opacity: 0, y: -20 },
@@ -30,45 +18,42 @@ const cardVariants: Variants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.07, duration: 0.5, ease: [0.25, 0.1, 0.25, 1] },
+    transition: { delay: i * 0.06, duration: 0.5, ease: [0.25, 0.1, 0.25, 1] },
   }),
   exit: { opacity: 0, scale: 0.96, transition: { duration: 0.25 } },
 };
 
+const validCategories = new Set<string>(PRODUCT_CATEGORIES.map((c) => c.id));
+
 const CollectionsPage = () => {
-  const [active, setActive] = useState('all');
-  const filtered = active === 'all' ? products : products.filter(p => p.category === active);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const categoryParam = searchParams.get('category') || 'all';
+  const active: 'all' | ProductCategory = validCategories.has(categoryParam)
+    ? (categoryParam as 'all' | ProductCategory)
+    : 'all';
+
+  const filtered = useMemo(
+    () => (active === 'all' ? products : products.filter((p) => p.category === active)),
+    [active]
+  );
+
+  const handleFilterClick = (category: 'all' | ProductCategory) => {
+    if (category === 'all') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ category });
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-[#faf9f7] text-stone-900">
-      <motion.nav
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="fixed top-0 left-0 w-full z-50 bg-[#faf9f7]/90 backdrop-blur-md border-b border-stone-200/60"
-      >
-        <div className="max-w-7xl mx-auto px-6 md:px-16 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3 group">
-            <LogoMark size={30} />
-            <span className="text-[11px] tracking-[0.3em] uppercase font-sans text-stone-700 group-hover:text-stone-400 transition-colors duration-300">
-              Clay Works
-            </span>
-          </Link>
-          <div className="flex items-center gap-8 font-sans text-[11px] tracking-[0.3em] uppercase">
-            <Link to="/"            className="text-stone-500 hover:text-stone-900 transition-colors duration-300">Home</Link>
-            <Link to="/collections" className="text-stone-900 border-b border-stone-900 pb-0.5">Collections</Link>
-            <Link to="/artists"     className="text-stone-500 hover:text-stone-900 transition-colors duration-300">Artists</Link>
-          </div>
-        </div>
-      </motion.nav>
-
-      <div className="pt-32 pb-16 px-6 md:px-16 max-w-7xl mx-auto overflow-hidden">
+    <Layout>
+      <div className="pt-28 md:pt-32 pb-14 px-5 sm:px-8 md:px-16 max-w-7xl mx-auto overflow-hidden">
         <motion.span
           custom={0}
           variants={headerVariants}
           initial="hidden"
           animate="visible"
-          className="text-[10px] uppercase tracking-[0.4em] text-stone-400 font-semibold block mb-4"
+          className="text-[11px] uppercase tracking-[0.38em] text-stone-600 font-semibold block mb-4"
         >
           Handcrafted ceramics
         </motion.span>
@@ -78,7 +63,7 @@ const CollectionsPage = () => {
           variants={headerVariants}
           initial="hidden"
           animate="visible"
-          className="text-5xl md:text-7xl font-light tracking-wide text-stone-800 uppercase leading-none mb-6"
+          className="text-5xl md:text-7xl font-light tracking-wide text-stone-900 uppercase leading-none mb-6"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
           Our<br />Collections
@@ -89,7 +74,7 @@ const CollectionsPage = () => {
           variants={headerVariants}
           initial="hidden"
           animate="visible"
-          className="text-stone-500 text-sm font-light max-w-md leading-relaxed"
+          className="text-stone-700 text-sm md:text-base font-light max-w-md leading-relaxed"
         >
           Each piece is shaped by hand, fired with intention, and finished with care —
           a small universe of earth and fire brought to your table.
@@ -99,8 +84,8 @@ const CollectionsPage = () => {
       <motion.div
         initial={{ scaleX: 0, originX: 0 }}
         animate={{ scaleX: 1 }}
-        transition={{ duration: 0.8, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-        className="max-w-7xl mx-auto px-6 md:px-16"
+        transition={{ duration: 0.8, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+        className="max-w-7xl mx-auto px-5 sm:px-8 md:px-16"
       >
         <div className="w-full h-px bg-stone-200" />
       </motion.div>
@@ -108,39 +93,45 @@ const CollectionsPage = () => {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.55 }}
-        className="max-w-7xl mx-auto px-6 md:px-16 py-8 flex items-center gap-2 flex-wrap"
+        transition={{ duration: 0.5, delay: 0.45 }}
+        className="max-w-7xl mx-auto px-5 sm:px-8 md:px-16 py-8 flex items-center gap-2 flex-wrap"
       >
-        {filters.map(f => (
-          <motion.button
-            key={f}
-            onClick={() => setActive(f)}
-            whileTap={{ scale: 0.95 }}
-            whileHover={{ scale: 1.03 }}
-            className={`px-5 py-2 text-[10px] uppercase tracking-[0.3em] font-sans font-semibold transition-all duration-300 border ${
-              active === f
-                ? 'bg-stone-900 text-stone-50 border-stone-900'
-                : 'bg-transparent text-stone-500 border-stone-200 hover:border-stone-400 hover:text-stone-800'
-            }`}
-          >
-            {f}
-          </motion.button>
-        ))}
+        {PRODUCT_CATEGORIES.map((category) => {
+          const isSelected = active === category.id;
+          return (
+            <motion.button
+              key={category.id}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => handleFilterClick(category.id)}
+              whileTap={{ scale: 0.96 }}
+              whileHover={{ scale: 1.02 }}
+              className={`px-5 py-2.5 text-[11px] uppercase tracking-[0.26em] font-sans font-semibold transition-all duration-300 border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900 ${
+                isSelected
+                  ? 'bg-stone-900 text-stone-50 border-stone-900'
+                  : 'bg-transparent text-stone-700 border-stone-300 hover:border-stone-500 hover:text-stone-900'
+              }`}
+            >
+              {category.label}
+            </motion.button>
+          );
+        })}
         <motion.span
           key={filtered.length}
+          aria-live="polite"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="ml-auto text-[10px] uppercase tracking-[0.3em] text-stone-400 font-sans"
+          className="ml-auto text-[11px] uppercase tracking-[0.26em] text-stone-600 font-sans"
         >
-          {filtered.length} pieces
+          {filtered.length} {filtered.length === 1 ? 'piece' : 'pieces'}
         </motion.span>
       </motion.div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 pb-32">
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-16 pb-28">
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
           <AnimatePresence mode="popLayout">
             {filtered.map((product, i) => (
-              <motion.div
+              <motion.article
                 key={product.id}
                 custom={i}
                 variants={cardVariants}
@@ -148,60 +139,50 @@ const CollectionsPage = () => {
                 animate="visible"
                 exit="exit"
                 layout
-                className="group cursor-pointer"
               >
-                <div className="relative overflow-hidden bg-stone-100 mb-5" style={{ aspectRatio: '4/5' }}>
-                  <motion.img
-                    src={product.img}
-                    alt={product.name}
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0"
-                    whileHover={{ scale: 1.06 }}
-                    transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-                  />
-                  {product.tag && (
-                    <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[9px] uppercase tracking-[0.28em] text-stone-700 font-semibold">
-                      {product.tag}
-                    </span>
-                  )}
-                  <div className="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-all duration-500" />
-                  <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-stone-800 group-hover:w-full transition-all duration-500" />
-                </div>
-
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3
-                      className="text-lg font-light tracking-wide text-stone-800 uppercase"
-                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                    >
-                      {product.name}
-                    </h3>
-                    <p className="text-[10px] text-stone-400 uppercase tracking-[0.22em] mt-1 font-semibold">
-                      {product.material}
-                    </p>
+                <Link
+                  to={`/collections/${product.slug}`}
+                  className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-900"
+                >
+                  <div className="relative overflow-hidden bg-stone-100 mb-5" style={{ aspectRatio: '4/5' }}>
+                    <motion.img
+                      src={product.img}
+                      alt={product.alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover grayscale group-hover:grayscale-0"
+                      whileHover={{ scale: 1.06 }}
+                      transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+                    />
+                    {product.tag && (
+                      <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 text-[10px] uppercase tracking-[0.24em] text-stone-800 font-semibold">
+                        {product.tag}
+                      </span>
+                    )}
+                    <div className="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-all duration-500" />
+                    <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-stone-800 group-hover:w-full transition-all duration-500" />
                   </div>
-                  <span className="text-sm font-light text-stone-600 mt-1">{product.price}</span>
-                </div>
-              </motion.div>
+
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h2
+                        className="text-lg font-light tracking-wide text-stone-900 uppercase"
+                        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                      >
+                        {product.name}
+                      </h2>
+                      <p className="text-[11px] text-stone-600 uppercase tracking-[0.2em] mt-1 font-medium">
+                        {product.material}
+                      </p>
+                    </div>
+                    <span className="text-sm font-light text-stone-800 mt-1 shrink-0">{product.price}</span>
+                  </div>
+                </Link>
+              </motion.article>
             ))}
           </AnimatePresence>
         </motion.div>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="border-t border-stone-200 py-8 px-6 md:px-16 max-w-7xl mx-auto flex items-center justify-between"
-      >
-        <span className="text-[10px] uppercase tracking-[0.3em] text-stone-400">
-          © {new Date().getFullYear()} Clay Works
-        </span>
-        <Link to="/" className="text-[10px] uppercase tracking-[0.3em] text-stone-500 hover:text-stone-900 transition-colors duration-300">
-          ← Back to home
-        </Link>
-      </motion.div>
-    </div>
+    </Layout>
   );
 };
 

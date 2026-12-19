@@ -9,6 +9,7 @@ export const LogoMark = ({ size = 40, className = "" }: { size?: number; classNa
     strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
+    aria-hidden="true"
     className={className}
   >
     {/* Зовнішнє тонке коло-рамка */}
