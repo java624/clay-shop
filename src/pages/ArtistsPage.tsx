@@ -24,7 +24,7 @@ const slideIn = (direction: 'left' | 'right'): Variants => ({
 const ArtistsPage = () => {
   return (
     <Layout>
-      <div className="pt-28 md:pt-32 pb-16 md:pb-20 px-5 sm:px-8 md:px-16 max-w-7xl mx-auto overflow-hidden">
+      <div className="pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 md:pb-20 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
           <div>
             <motion.span
@@ -41,7 +41,7 @@ const ArtistsPage = () => {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="text-5xl md:text-7xl font-light tracking-wide text-stone-900 uppercase leading-none"
+              className="text-[36px] sm:text-5xl md:text-7xl font-light tracking-wide text-stone-900 uppercase leading-[1.02]"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
               Artists &<br />Designers
@@ -69,7 +69,7 @@ const ArtistsPage = () => {
         <div className="w-full h-px bg-stone-200" />
       </motion.div>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-16 py-12 md:py-20 overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 md:px-16 py-8 sm:py-12 md:py-20 overflow-x-hidden">
         {artists.map((artist, i) => {
           const isEven = i % 2 === 0;
           return (
@@ -103,7 +103,7 @@ const ArtistsPage = () => {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: '-80px' }}
-                className="md:w-1/2 flex flex-col justify-center py-10 px-2 sm:p-10 md:p-14 lg:p-16"
+                className="md:w-1/2 flex flex-col justify-center py-8 px-1 sm:p-10 md:p-14 lg:p-16"
               >
                 <motion.span
                   aria-hidden="true"
@@ -111,7 +111,7 @@ const ArtistsPage = () => {
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8, delay: 0.3 }}
-                  className="text-[72px] md:text-[80px] font-light text-stone-300 leading-none mb-4 select-none"
+                  className="text-[52px] sm:text-[72px] md:text-[80px] font-light text-stone-300 leading-none mb-3 sm:mb-4 select-none"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
                 >
                   0{artist.id}

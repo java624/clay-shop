@@ -41,7 +41,7 @@ const BrandMovement = () => {
     <section
       ref={containerRef}
       id="movement"
-      className="relative z-20 w-full bg-[#f4f3f0] text-stone-900 min-h-screen flex flex-col justify-between py-12 md:py-20 overflow-hidden"
+      className="relative z-20 w-full bg-[#f4f3f0] text-stone-900 md:min-h-screen flex flex-col justify-between py-12 md:py-20 overflow-hidden"
     >
       <div aria-hidden="true" className="w-full absolute top-0 left-0 z-30 transform -translate-y-[99%] pointer-events-none">
         <svg
@@ -53,7 +53,7 @@ const BrandMovement = () => {
         </svg>
       </div>
 
-      <div className="flex-grow flex items-center justify-center relative w-full max-w-[1400px] mx-auto px-4 md:px-12 min-h-[420px] sm:min-h-[560px] md:min-h-[780px]">
+      <div className="flex-grow flex items-center justify-center relative w-full max-w-[1400px] mx-auto px-4 md:px-12 min-h-[340px] sm:min-h-[520px] md:min-h-[760px]">
         <div className="relative w-[270px] h-[270px] sm:w-[360px] sm:h-[360px] md:w-[680px] md:h-[680px] lg:w-[760px] lg:h-[760px] flex items-center justify-center">
           <motion.div
             style={{ y: leftY, x: leftX }}

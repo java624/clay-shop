@@ -43,8 +43,8 @@ const ProductDetailPage = () => {
 
   return (
     <Layout>
-      <div className="pt-28 md:pt-32 pb-24 px-5 sm:px-8 md:px-16 max-w-7xl mx-auto">
-        <nav aria-label="Breadcrumb" className="mb-10 text-[11px] uppercase tracking-[0.25em] text-stone-600 flex flex-wrap items-center gap-2">
+      <div className="pt-24 sm:pt-28 md:pt-32 pb-20 md:pb-24 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto">
+        <nav aria-label="Breadcrumb" className="mb-8 sm:mb-10 text-[11px] uppercase tracking-[0.22em] text-stone-600 flex flex-wrap items-center gap-2">
           <Link to="/" className="hover:text-stone-900 transition-colors">
             Home
           </Link>
@@ -86,7 +86,7 @@ const ProductDetailPage = () => {
             </p>
 
             <h1
-              className="text-4xl sm:text-5xl md:text-6xl font-light tracking-wide text-stone-900 uppercase leading-none mb-4"
+              className="text-[34px] sm:text-5xl md:text-6xl font-light tracking-wide text-stone-900 uppercase leading-[1.04] mb-4"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
               {product.name}

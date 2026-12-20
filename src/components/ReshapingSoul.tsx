@@ -45,7 +45,7 @@ const ReshapingSoul = () => {
   return (
     <section
       id="reshaping"
-      className="relative z-20 w-full text-stone-100 min-h-screen flex flex-col pb-32 md:pb-44 overflow-hidden"
+      className="relative z-20 w-full text-stone-100 md:min-h-screen flex flex-col pb-24 md:pb-44 overflow-hidden"
       style={{
         background:
           'radial-gradient(120% 90% at 15% 10%, #8a6f52 0%, #7c654b 35%, #6b5640 70%, #5e4a37 100%)',
@@ -89,7 +89,7 @@ const ReshapingSoul = () => {
       </div>
 
   
-      <div className="max-w-[1400px] mx-auto w-full px-6 md:px-16 pt-24 md:pt-36 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center flex-grow relative z-20">
+      <div className="max-w-[1400px] mx-auto w-full px-5 sm:px-6 md:px-16 pt-16 md:pt-36 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center flex-grow relative z-20">
         <div className="md:col-span-5 flex flex-col space-y-6 md:pr-4 relative z-10">
           <h2 className={`${HEADING_FONT} font-semibold text-[34px] sm:text-[42px] md:text-[56px] tracking-tight leading-[1.05] text-white`}>
             Reshaping the <br />
@@ -110,7 +110,7 @@ const ReshapingSoul = () => {
         </div>
 
         <div className="md:col-span-7 flex justify-center md:justify-end items-center w-full relative">
-          <div className="relative w-full max-w-[450px] md:max-w-[550px] aspect-square flex items-center justify-center">
+          <div className="relative w-full max-w-[290px] sm:max-w-[450px] md:max-w-[550px] aspect-square flex items-center justify-center">
           
             <CeramicContours />
 

@@ -41,13 +41,13 @@ const ContactPage = () => {
 
   return (
     <Layout>
-      <div className="pt-28 md:pt-36 pb-24 px-5 sm:px-8 md:px-16 max-w-7xl mx-auto">
-        <div className="max-w-2xl mb-14">
+      <div className="pt-24 sm:pt-28 md:pt-36 pb-20 md:pb-24 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto">
+        <div className="max-w-2xl mb-10 md:mb-14">
           <p className="text-[11px] uppercase tracking-[0.38em] text-stone-600 font-semibold mb-4">
             Studio & Commissions
           </p>
           <h1
-            className="text-5xl md:text-7xl font-light tracking-wide text-stone-900 uppercase leading-none mb-6"
+            className="text-[36px] sm:text-5xl md:text-7xl font-light tracking-wide text-stone-900 uppercase leading-[1.02] mb-5 sm:mb-6"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
             Get in Touch

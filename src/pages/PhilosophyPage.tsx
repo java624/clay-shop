@@ -66,7 +66,7 @@ const PhilosophyPage = () => {
 
   return (
     <Layout>
-      <section className="pt-28 md:pt-36 pb-16 px-5 sm:px-8 md:px-16 max-w-7xl mx-auto">
+      <section className="pt-24 sm:pt-28 md:pt-36 pb-12 sm:pb-16 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto">
         <motion.p
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -79,7 +79,7 @@ const PhilosophyPage = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-5xl md:text-7xl font-light tracking-wide text-stone-900 uppercase leading-none mb-8"
+          className="text-[36px] sm:text-5xl md:text-7xl font-light tracking-wide text-stone-900 uppercase leading-[1.02] mb-6 sm:mb-8"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
           Our Studio<br />Philosophy
@@ -93,7 +93,7 @@ const PhilosophyPage = () => {
         <div className="w-full h-px bg-stone-200" />
       </div>
 
-      <section className="py-16 md:py-24 px-5 sm:px-8 md:px-16 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+      <section className="py-14 md:py-24 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
         <div className="md:col-span-6">
           <div className="aspect-[4/3] bg-[#ece8e1] overflow-hidden">
             <img
@@ -119,7 +119,7 @@ const PhilosophyPage = () => {
         </div>
       </section>
 
-      <section className="bg-[#f2ede4] py-20 px-5 sm:px-8 md:px-16">
+      <section className="bg-[#f2ede4] py-16 md:py-20 px-4 sm:px-8 md:px-16">
         <div className="max-w-7xl mx-auto">
           <h2
             className="text-3xl md:text-5xl font-light text-stone-900 uppercase mb-12"
@@ -148,7 +148,7 @@ const PhilosophyPage = () => {
         </div>
       </section>
 
-      <section id="care" className="py-20 md:py-24 px-5 sm:px-8 md:px-16 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+      <section id="care" className="py-16 md:py-24 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
         <div className="md:col-span-6 space-y-6 order-2 md:order-1">
           <p className="text-[11px] uppercase tracking-[0.35em] text-stone-600 font-semibold">
             Longevity
@@ -178,7 +178,7 @@ const PhilosophyPage = () => {
         </div>
       </section>
 
-      <section id="faq" className="py-16 pb-28 px-5 sm:px-8 md:px-16 max-w-4xl mx-auto">
+      <section id="faq" className="py-14 pb-20 md:pb-28 px-4 sm:px-8 md:px-16 max-w-4xl mx-auto">
         <h2
           className="text-3xl md:text-5xl font-light text-stone-900 uppercase mb-10 text-center"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}

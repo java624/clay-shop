@@ -5,7 +5,7 @@ const Collections = () => {
   return (
     <section
       id="collections"
-      className="relative z-20 w-full bg-[#dbdeda] text-stone-900 min-h-screen flex flex-col pb-24 overflow-visible"
+      className="relative z-20 w-full bg-[#dbdeda] text-stone-900 md:min-h-screen flex flex-col pb-20 md:pb-24 overflow-visible"
     >
       <div aria-hidden="true" className="w-full absolute top-0 left-0 z-30 transform -translate-y-[99%] pointer-events-none">
         <svg
@@ -17,7 +17,7 @@ const Collections = () => {
         </svg>
       </div>
 
-      <div className="max-w-7xl mx-auto w-full px-6 md:px-16 pt-16 md:pt-28 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center flex-grow relative z-20">
+      <div className="max-w-7xl mx-auto w-full px-5 sm:px-6 md:px-16 pt-12 md:pt-28 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-center flex-grow relative z-20">
         <div className="md:col-span-5 flex flex-col space-y-6 md:pr-4">
           <h2 className="font-sans font-medium text-[34px] sm:text-[42px] md:text-[56px] tracking-tight leading-[1.05] text-stone-900">
             Each piece a <br />

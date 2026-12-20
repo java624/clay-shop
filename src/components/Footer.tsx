@@ -147,7 +147,7 @@ const Footer = ({ showWave = false }: FooterProps) => {
             </div>
           </div>
 
-          <nav aria-label="Footer navigation" className="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <nav aria-label="Footer navigation" className="md:col-span-8 grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 gap-8">
             {navColumns.map((col) => (
               <div key={col.heading}>
                 <h3 className="text-[11px] uppercase tracking-[0.32em] text-[#e68a6c] font-semibold mb-5">

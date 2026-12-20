@@ -124,13 +124,13 @@ const SingleApproach = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#f0eee9] text-stone-900 min-h-screen flex flex-col overflow-hidden pb-40 md:pb-56"
+      className="relative w-full bg-[#f0eee9] text-stone-900 md:min-h-screen flex flex-col overflow-hidden pb-28 sm:pb-40 md:pb-56"
     >
-      <div className="max-w-[1400px] mx-auto w-full px-6 md:px-16 pt-24 md:pt-32 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center flex-grow relative z-20">
+      <div className="max-w-[1400px] mx-auto w-full px-5 sm:px-6 md:px-16 pt-16 md:pt-32 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center flex-grow relative z-20">
         
         {/* ЛІВА ЧАСТИНА: Фото + Анімовані овали */}
         <div className="md:col-span-6 flex justify-center md:justify-start items-center w-full relative">
-          <div className="relative w-full max-w-[420px] md:max-w-[480px] aspect-square flex items-center justify-center">
+          <div className="relative w-full max-w-[260px] sm:max-w-[380px] md:max-w-[480px] aspect-square flex items-center justify-center">
                        
             <OrganicShapes scrollYProgress={scrollYProgress} />
             

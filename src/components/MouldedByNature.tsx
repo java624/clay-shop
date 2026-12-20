@@ -5,7 +5,7 @@ const MouldedByNature = () => {
     <section 
       id="artists" 
 
-      className="relative z-20 w-full bg-[#c5c6c0] text-stone-900 min-h-screen flex flex-col pb-24 overflow-visible"
+      className="relative z-20 w-full bg-[#c5c6c0] text-stone-900 md:min-h-screen flex flex-col pb-20 md:pb-24 overflow-visible"
     >
   
       <div aria-hidden="true" className="w-full absolute top-0 left-0 z-30 transform -translate-y-[99%] pointer-events-none">
@@ -21,7 +21,7 @@ const MouldedByNature = () => {
         </svg>
       </div>
 
-      <div className="max-w-7xl mx-auto w-full px-6 md:px-16 pt-16 md:pt-28 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-center flex-grow relative z-20">
+      <div className="max-w-7xl mx-auto w-full px-5 sm:px-6 md:px-16 pt-12 md:pt-28 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-center flex-grow relative z-20">
         <div className="md:col-span-7 flex justify-center items-center w-full">
           <div className="relative w-full max-w-xl aspect-square md:aspect-[14/13] flex items-center justify-center">
             <img 

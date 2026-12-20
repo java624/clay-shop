@@ -25,9 +25,9 @@ const GetInTouch = () => {
   return (
     <section
       id="contact"
-      className="relative z-20 w-full bg-[#cbd1cc] text-[#1c1917] min-h-screen flex flex-col pb-28 md:pb-36 overflow-visible"
+      className="relative z-20 w-full bg-[#cbd1cc] text-[#1c1917] md:min-h-screen flex flex-col pb-24 md:pb-36 overflow-visible"
     >
-      <div className="max-w-7xl mx-auto w-full px-6 md:px-16 pt-20 md:pt-36 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center flex-grow relative z-20">
+      <div className="max-w-7xl mx-auto w-full px-5 sm:px-6 md:px-16 pt-16 md:pt-36 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center flex-grow relative z-20">
         <div className="md:col-span-5 flex justify-center items-center w-full relative">
           <div className="relative w-full max-w-md aspect-[4/3] md:aspect-[1.1/1] flex items-center justify-center rounded-lg overflow-hidden shadow-sm">
             <img

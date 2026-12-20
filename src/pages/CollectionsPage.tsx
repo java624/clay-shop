@@ -47,7 +47,7 @@ const CollectionsPage = () => {
 
   return (
     <Layout>
-      <div className="pt-28 md:pt-32 pb-14 px-5 sm:px-8 md:px-16 max-w-7xl mx-auto overflow-hidden">
+      <div className="pt-24 sm:pt-28 md:pt-32 pb-10 sm:pb-14 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto overflow-hidden">
         <motion.span
           custom={0}
           variants={headerVariants}
@@ -63,7 +63,7 @@ const CollectionsPage = () => {
           variants={headerVariants}
           initial="hidden"
           animate="visible"
-          className="text-5xl md:text-7xl font-light tracking-wide text-stone-900 uppercase leading-none mb-6"
+          className="text-[36px] sm:text-5xl md:text-7xl font-light tracking-wide text-stone-900 uppercase leading-[1.02] mb-5 sm:mb-6"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
           Our<br />Collections
@@ -94,7 +94,7 @@ const CollectionsPage = () => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.45 }}
-        className="max-w-7xl mx-auto px-5 sm:px-8 md:px-16 py-8 flex items-center gap-2 flex-wrap"
+        className="max-w-7xl mx-auto px-4 sm:px-8 md:px-16 py-6 sm:py-8 flex items-center gap-2 flex-wrap"
       >
         {PRODUCT_CATEGORIES.map((category) => {
           const isSelected = active === category.id;
@@ -106,7 +106,7 @@ const CollectionsPage = () => {
               onClick={() => handleFilterClick(category.id)}
               whileTap={{ scale: 0.96 }}
               whileHover={{ scale: 1.02 }}
-              className={`px-5 py-2.5 text-[11px] uppercase tracking-[0.26em] font-sans font-semibold transition-all duration-300 border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900 ${
+              className={`px-4 py-2 sm:px-5 sm:py-2.5 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] sm:tracking-[0.26em] font-sans font-semibold transition-all duration-300 border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900 ${
                 isSelected
                   ? 'bg-stone-900 text-stone-50 border-stone-900'
                   : 'bg-transparent text-stone-700 border-stone-300 hover:border-stone-500 hover:text-stone-900'
@@ -121,14 +121,14 @@ const CollectionsPage = () => {
           aria-live="polite"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="ml-auto text-[11px] uppercase tracking-[0.26em] text-stone-600 font-sans"
+          className="w-full sm:w-auto sm:ml-auto pt-2 sm:pt-0 text-[11px] uppercase tracking-[0.26em] text-stone-600 font-sans"
         >
           {filtered.length} {filtered.length === 1 ? 'piece' : 'pieces'}
         </motion.span>
       </motion.div>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-16 pb-28">
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 md:px-16 pb-20 sm:pb-28">
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 sm:gap-x-8 gap-y-10 sm:gap-y-12">
           <AnimatePresence mode="popLayout">
             {filtered.map((product, i) => (
               <motion.article
